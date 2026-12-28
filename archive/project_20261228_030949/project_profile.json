@@ -1,0 +1,22 @@
+{
+    "name": "Online Learning Platform",
+    "budget_inr_per_month": 75000,
+    "description": "A platform for students to register, browse courses, watch video lectures, take quizzes, and track learning progress, while instructors can upload materials, manage courses, and monitor student performance.",
+    "tech_stack": {
+        "frontend": "Angular",
+        "backend": "Python Django",
+        "database": "PostgreSQL",
+        "storage": "Cloud object storage",
+        "proxy": "Nginx",
+        "hosting": "AWS"
+    },
+    "non_functional_requirements": [
+        "Scalability to support increasing numbers of students",
+        "High availability and reliable uptime",
+        "Good performance during peak traffic and examination periods",
+        "Secure authentication and protection of student information",
+        "Cost efficiency and budget monitoring",
+        "Regular backups and disaster recovery",
+        "Application monitoring and alerting"
+    ]
+}

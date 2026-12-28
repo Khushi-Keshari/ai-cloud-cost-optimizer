@@ -1,0 +1,21 @@
+{
+    "name": "Food Delivery Application",
+    "budget_inr_per_month": 50000,
+    "description": "A platform that connects customers with nearby restaurants, allowing browsing menus, placing orders, tracking deliveries, and making online payments.",
+    "tech_stack": {
+        "frontend": "React",
+        "backend": "Node.js",
+        "database": "PostgreSQL",
+        "storage": null,
+        "proxy": "Nginx",
+        "hosting": "AWS"
+    },
+    "non_functional_requirements": [
+        "Scalability",
+        "Performance",
+        "Reliability/Uptime",
+        "Monitoring",
+        "Cost efficiency",
+        "Security"
+    ]
+}

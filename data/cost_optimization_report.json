@@ -1,0 +1,195 @@
+{
+    "project_name": "Healthcare Appointment Booking Platform",
+    "billing_month": "2026-12",
+    "total_monthly_cost_inr": 89478.0,
+    "monthly_budget_inr": 90000.0,
+    "budget_variance_inr": -522.0,
+    "is_over_budget": false,
+    "service_costs": {
+        "Compute": 57400.0,
+        "Database": 9184.0,
+        "Storage": 2829.0,
+        "Networking": 9815.0,
+        "Monitoring": 8200.0,
+        "Analytics": 2050.0
+    },
+    "high_cost_services": [
+        "Compute",
+        "Networking",
+        "Database"
+    ],
+    "recommendations": [
+        {
+            "title": "Right‑size and consolidate EC2 instances",
+            "description": "Analyze CPU/memory utilization of the 6 web/app servers and 2 batch servers. Replace over‑provisioned t3.large instances with t3.medium or t3.small where possible, and combine Nginx reverse proxy with the application servers using a single instance per tier. Consider moving batch workloads to AWS Fargate or Lambda for on‑demand scaling.",
+            "estimated_monthly_savings_inr": 18000.0,
+            "risk_level": "Medium",
+            "risks": [
+                "Potential performance degradation if instances are undersized",
+                "Application downtime during instance replacement"
+            ],
+            "implementation_steps": [
+                "Collect CloudWatch metrics for CPU, memory, and network for each EC2 instance for 2 weeks",
+                "Identify instances with <30% average CPU utilization",
+                "Select appropriate smaller instance types and create AMI backups",
+                "Stop the current instance, change instance type, and restart",
+                "Test application load and response times",
+                "If acceptable, decommission duplicate Nginx instances and update DNS/ALB target groups"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Adopt Savings Plans / Reserved Instances for steady compute",
+            "description": "Purchase 1‑year or 3‑year Compute Savings Plans for the always‑on backend, frontend, and database servers. This provides up to 30% discount compared with on‑demand pricing.",
+            "estimated_monthly_savings_inr": 2750.0,
+            "risk_level": "Low",
+            "risks": [
+                "Commitment to a specific instance family; future workload changes may reduce fit"
+            ],
+            "implementation_steps": [
+                "Review past 3‑month usage to confirm steady instance types",
+                "Calculate optimal Savings Plan coverage using AWS Cost Explorer",
+                "Purchase the Savings Plan via the AWS console",
+                "Monitor billing to ensure discounts are applied"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Replace NAT Gateway with NAT Instance or VPC Endpoints",
+            "description": "The managed NAT gateway costs ₹2,706 per month. A NAT instance (t3.micro) can provide the same functionality at ~₹300 per month, or use VPC endpoints for S3/ DynamoDB traffic to eliminate NAT usage.",
+            "estimated_monthly_savings_inr": 2400.0,
+            "risk_level": "Medium",
+            "risks": [
+                "NAT instance requires manual scaling and patching",
+                "Potential single point of failure if not placed behind a fail‑over mechanism"
+            ],
+            "implementation_steps": [
+                "Launch a t3.micro NAT instance in a public subnet",
+                "Update route tables of private subnets to point to the NAT instance",
+                "Configure health checks and an Auto Scaling group for high availability",
+                "Delete the managed NAT gateway",
+                "Enable VPC endpoints for S3 to bypass NAT for backup storage"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Optimize CloudWatch Logs retention and export to S3",
+            "description": "Current log storage costs ₹8,200 per month. Reduce retention period to 30 days for most logs, archive older logs to S3 Glacier, and enable log compression. This can cut log storage by ~50%.",
+            "estimated_monthly_savings_inr": 4100.0,
+            "risk_level": "Low",
+            "risks": [
+                "Older logs may be harder to retrieve quickly if needed for audits"
+            ],
+            "implementation_steps": [
+                "Identify log groups with low query frequency",
+                "Set retention policy to 30 days via CloudWatch console or CLI",
+                "Create an S3 bucket with lifecycle rule to move logs >30 days to Glacier",
+                "Enable export of existing logs to the bucket",
+                "Verify that monitoring dashboards still function"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Leverage Reserved Instance for MySQL RDS primary",
+            "description": "The primary RDS instance costs ₹9,184 per month. A 1‑year Reserved Instance for db.t3.medium (or appropriate size) can reduce cost by ~30%, saving roughly ₹2,750 monthly.",
+            "estimated_monthly_savings_inr": 2750.0,
+            "risk_level": "Low",
+            "risks": [
+                "Commitment to a specific instance class; future scaling may require a different class"
+            ],
+            "implementation_steps": [
+                "Confirm current RDS instance class and usage pattern",
+                "Purchase matching Reserved Instance via AWS console",
+                "Validate that the RDS instance automatically applies the reservation",
+                "Monitor billing to ensure discount is reflected"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Implement S3 lifecycle policies for object and backup storage",
+            "description": "Move infrequently accessed objects and older database backups to S3 Standard‑IA or Glacier. This can reduce storage cost from ₹1,886 + ₹943 to about 70% of current spend, saving roughly ₹560 per month.",
+            "estimated_monthly_savings_inr": 560.0,
+            "risk_level": "Low",
+            "risks": [
+                "Retrieval latency for archived objects",
+                "Potential cost if objects are accessed frequently after transition"
+            ],
+            "implementation_steps": [
+                "Create lifecycle rule for 's3-objects' bucket: transition objects >30 days to Standard‑IA",
+                "Create lifecycle rule for 's3-backup' bucket: transition objects >60 days to Glacier",
+                "Test retrieval of a sample archived object",
+                "Monitor storage cost reports for next billing cycle"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Reduce outbound data transfer via CloudFront caching",
+            "description": "Current outbound transfer costs ₹3,690 and CloudFront costs ₹2,091. By increasing cache TTLs and enabling compression, up to 20% of origin traffic can be served from edge locations, saving roughly ₹740 per month.",
+            "estimated_monthly_savings_inr": 740.0,
+            "risk_level": "Low",
+            "risks": [
+                "Stale content if TTL is set too high",
+                "Potential incompatibility with dynamic API responses"
+            ],
+            "implementation_steps": [
+                "Review CloudFront distribution settings",
+                "Increase max‑TTL for static assets to 7 days",
+                "Enable gzip/ Brotli compression for text assets",
+                "Monitor cache hit ratio and adjust as needed",
+                "Validate that dynamic API calls still bypass cache"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Optimize Athena queries and data format",
+            "description": "Scanning 5 TB per month costs ₹2,050. Convert raw data to columnar Parquet format, partition by date, and enable compression. Expected reduction in scanned data ~40%, saving about ₹820 per month.",
+            "estimated_monthly_savings_inr": 820.0,
+            "risk_level": "Medium",
+            "risks": [
+                "Initial effort to rewrite ETL pipelines",
+                "Potential query failures during transition"
+            ],
+            "implementation_steps": [
+                "Identify Athena tables that are scanned frequently",
+                "Create Glue jobs to convert source data to Parquet with partitioning",
+                "Update Athena table definitions to point to new data locations",
+                "Run test queries to verify results",
+                "Decommission old data after validation"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        }
+    ],
+    "summary": "By right‑sizing and consolidating EC2 instances, committing to Savings Plans/Reserved Instances, replacing the NAT gateway, trimming CloudWatch log retention, applying RDS Reserved Instances, adding S3 lifecycle policies, improving CloudFront caching, and optimizing Athena data formats, the platform can save an estimated ₹38,540 per month (~43% of current spend). This brings the monthly cost well under the ₹90,000 budget while maintaining high availability, scalability, and security. Risks are manageable with careful testing and monitoring, and equivalent services exist across Azure and Google Cloud for multi‑cloud flexibility."
+}

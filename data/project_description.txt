@@ -1,0 +1,37 @@
+Project Name: Healthcare Appointment Booking Platform
+
+Project Description:
+
+We want to develop a healthcare appointment booking platform that connects patients with doctors and healthcare clinics. Patients should be able to register, search for doctors by specialization, view available appointment slots, book appointments, and receive appointment notifications. Doctors should be able to manage their profiles, availability, and patient appointment schedules. Administrators should be able to manage users, doctors, and platform activities.
+
+The platform is expected to support approximately 30,000 monthly active users, with increased traffic during peak booking hours.
+
+Technology Stack:
+- Frontend: React.js
+- Backend: Java Spring Boot
+- Database: MySQL
+- Storage: Cloud object storage for medical documents and profile images
+- Proxy: Nginx
+- Hosting: AWS
+
+Cloud Infrastructure Requirements:
+- Compute resources for backend APIs and application services.
+- Managed database services for patient, doctor, and appointment records.
+- Object storage for documents and profile images.
+- Networking resources for secure application communication.
+- CDN for static content delivery.
+- Monitoring and logging services.
+- Analytics services for appointment trends and platform usage.
+- Backup and disaster recovery infrastructure.
+
+Monthly Cloud Budget: ₹90,000
+
+Non-Functional Requirements:
+- Scalability to support increasing patient and doctor registrations.
+- High availability and reliable uptime.
+- Fast appointment searches and booking operations.
+- Strong authentication and authorization.
+- Protection of confidential user information.
+- Regular database backups and disaster recovery.
+- Cost efficiency and budget monitoring.
+- Application monitoring and alerting.

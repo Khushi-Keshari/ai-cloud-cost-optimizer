@@ -1,0 +1,167 @@
+[
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "compute-001",
+        "region": "ap-south-1",
+        "usage_type": "Virtual machine hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 12000.0,
+        "desc": "Django backend server instance"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "compute-002",
+        "region": "ap-south-1",
+        "usage_type": "Virtual machine hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 12000.0,
+        "desc": "Django backend server instance"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "compute-003",
+        "region": "ap-south-1",
+        "usage_type": "Virtual machine hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 12000.0,
+        "desc": "Django backend server instance"
+    },
+    {
+        "month": "2026-12",
+        "service": "Database",
+        "resource_id": "db-001",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 2700.0,
+        "desc": "PostgreSQL primary instance"
+    },
+    {
+        "month": "2026-12",
+        "service": "Storage",
+        "resource_id": "storage-001",
+        "region": "ap-south-1",
+        "usage_type": "Stored data",
+        "usage_quantity": 500.0,
+        "unit": "GB",
+        "cost_inr": 945.0,
+        "desc": "Object storage for video lectures"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "network-001",
+        "region": "ap-south-1",
+        "usage_type": "Data transfer out",
+        "usage_quantity": 1800.0,
+        "unit": "GB",
+        "cost_inr": 13000.0,
+        "desc": "Outbound data to internet"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "lb-001",
+        "region": "ap-south-1",
+        "usage_type": "Load balancer hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 1476.0,
+        "desc": "Application Load Balancer for web traffic"
+    },
+    {
+        "month": "2026-12",
+        "service": "Monitoring",
+        "resource_id": "monitor-001",
+        "region": "ap-south-1",
+        "usage_type": "Log data ingested",
+        "usage_quantity": 50.0,
+        "unit": "GB",
+        "cost_inr": 2050.0,
+        "desc": "CloudWatch logs for application monitoring"
+    },
+    {
+        "month": "2026-12",
+        "service": "Analytics",
+        "resource_id": "analytics-001",
+        "region": "ap-south-1",
+        "usage_type": "Query data processed",
+        "usage_quantity": 1000.0,
+        "unit": "GB",
+        "cost_inr": 3000.0,
+        "desc": "Athena queries for usage analytics"
+    },
+    {
+        "month": "2026-12",
+        "service": "Storage",
+        "resource_id": "backup-001",
+        "region": "ap-south-1",
+        "usage_type": "Snapshot storage",
+        "usage_quantity": 100.0,
+        "unit": "GB",
+        "cost_inr": 779.0,
+        "desc": "Automated backups of PostgreSQL"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "cdn-001",
+        "region": "ap-south-1",
+        "usage_type": "Data transfer out via CDN",
+        "usage_quantity": 500.0,
+        "unit": "GB",
+        "cost_inr": 3485.0,
+        "desc": "CloudFront distribution for video delivery"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "nat-001",
+        "region": "ap-south-1",
+        "usage_type": "NAT gateway hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 1500.0,
+        "desc": "NAT gateway for private subnet"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "email-001",
+        "region": "ap-south-1",
+        "usage_type": "Emails sent",
+        "usage_quantity": 20000.0,
+        "unit": "emails",
+        "cost_inr": 2800.0,
+        "desc": "SES for notification emails"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "compute-004",
+        "region": "ap-south-1",
+        "usage_type": "Virtual machine hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 6000.0,
+        "desc": "Nginx reverse proxy instance"
+    },
+    {
+        "month": "2026-12",
+        "service": "Storage",
+        "resource_id": "storage-002",
+        "region": "ap-south-1",
+        "usage_type": "Stored data",
+        "usage_quantity": 200.0,
+        "unit": "GB",
+        "cost_inr": 400.0,
+        "desc": "Additional object storage for course assets"
+    }
+]

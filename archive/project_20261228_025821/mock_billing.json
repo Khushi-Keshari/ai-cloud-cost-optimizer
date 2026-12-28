@@ -1,0 +1,156 @@
+[
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "compute-001",
+        "region": "ap-south-1",
+        "usage_type": "Virtual machine hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 10000.0,
+        "desc": "Node.js backend application server"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "compute-002",
+        "region": "ap-south-1",
+        "usage_type": "Virtual machine hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 6000.0,
+        "desc": "Nginx reverse proxy server"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "compute-003",
+        "region": "ap-south-1",
+        "usage_type": "Virtual machine hours",
+        "usage_quantity": 500.0,
+        "unit": "hours",
+        "cost_inr": 3000.0,
+        "desc": "Background job worker"
+    },
+    {
+        "month": "2026-12",
+        "service": "Database",
+        "resource_id": "database-001",
+        "region": "ap-south-1",
+        "usage_type": "Database instance hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 13000.0,
+        "desc": "PostgreSQL RDS primary instance"
+    },
+    {
+        "month": "2026-12",
+        "service": "Storage",
+        "resource_id": "storage-001",
+        "region": "ap-south-1",
+        "usage_type": "Standard storage GB-month",
+        "usage_quantity": 500.0,
+        "unit": "GB",
+        "cost_inr": 2500.0,
+        "desc": "S3 bucket for static assets"
+    },
+    {
+        "month": "2026-12",
+        "service": "Storage",
+        "resource_id": "storage-002",
+        "region": "ap-south-1",
+        "usage_type": "Data transfer out GB",
+        "usage_quantity": 200.0,
+        "unit": "GB",
+        "cost_inr": 1500.0,
+        "desc": "S3 data transfer to internet"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "networking-001",
+        "region": "ap-south-1",
+        "usage_type": "NAT Gateway hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 4000.0,
+        "desc": "NAT Gateway for private subnet"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "networking-002",
+        "region": "ap-south-1",
+        "usage_type": "Load Balancer hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 2000.0,
+        "desc": "Application Load Balancer for traffic distribution"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "networking-003",
+        "region": "ap-south-1",
+        "usage_type": "CloudFront data transfer GB",
+        "usage_quantity": 300.0,
+        "unit": "GB",
+        "cost_inr": 1500.0,
+        "desc": "CDN for frontend assets"
+    },
+    {
+        "month": "2026-12",
+        "service": "Monitoring",
+        "resource_id": "monitoring-001",
+        "region": "ap-south-1",
+        "usage_type": "CloudWatch Logs GB",
+        "usage_quantity": 150.0,
+        "unit": "GB",
+        "cost_inr": 1500.0,
+        "desc": "Log storage and ingestion"
+    },
+    {
+        "month": "2026-12",
+        "service": "Monitoring",
+        "resource_id": "monitoring-002",
+        "region": "ap-south-1",
+        "usage_type": "Custom metrics count",
+        "usage_quantity": 500.0,
+        "unit": "metrics",
+        "cost_inr": 800.0,
+        "desc": "Application performance metrics"
+    },
+    {
+        "month": "2026-12",
+        "service": "Analytics",
+        "resource_id": "analytics-001",
+        "region": "ap-south-1",
+        "usage_type": "QuickSight Standard user month",
+        "usage_quantity": 1.0,
+        "unit": "user-month",
+        "cost_inr": 2000.0,
+        "desc": "Business analytics dashboard"
+    },
+    {
+        "month": "2026-12",
+        "service": "Analytics",
+        "resource_id": "analytics-002",
+        "region": "ap-south-1",
+        "usage_type": "Athena query data scanned GB",
+        "usage_quantity": 100.0,
+        "unit": "GB",
+        "cost_inr": 500.0,
+        "desc": "Ad-hoc query analysis"
+    },
+    {
+        "month": "2026-12",
+        "service": "Storage",
+        "resource_id": "backup-001",
+        "region": "ap-south-1",
+        "usage_type": "Standard storage GB-month",
+        "usage_quantity": 100.0,
+        "unit": "GB",
+        "cost_inr": 500.0,
+        "desc": "RDS automated backup storage"
+    }
+]

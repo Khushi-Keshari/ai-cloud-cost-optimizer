@@ -1,0 +1,189 @@
+[
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "ec2-be-01",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 730.0,
+        "unit": "hours",
+        "cost_inr": 5740.0,
+        "desc": "Backend application server"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "ec2-be-02",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 730.0,
+        "unit": "hours",
+        "cost_inr": 5740.0,
+        "desc": "Backend application server"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "ec2-fe-01",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 730.0,
+        "unit": "hours",
+        "cost_inr": 5740.0,
+        "desc": "Frontend web server"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "ec2-fe-02",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 730.0,
+        "unit": "hours",
+        "cost_inr": 5740.0,
+        "desc": "Frontend web server"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "ec2-nginx-01",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 730.0,
+        "unit": "hours",
+        "cost_inr": 5740.0,
+        "desc": "Nginx reverse proxy"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "ec2-nginx-02",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 730.0,
+        "unit": "hours",
+        "cost_inr": 5740.0,
+        "desc": "Nginx reverse proxy"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "ec2-batch-01",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 730.0,
+        "unit": "hours",
+        "cost_inr": 11480.0,
+        "desc": "Batch processing server"
+    },
+    {
+        "month": "2026-12",
+        "service": "Compute",
+        "resource_id": "ec2-batch-02",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 730.0,
+        "unit": "hours",
+        "cost_inr": 11480.0,
+        "desc": "Batch processing server"
+    },
+    {
+        "month": "2026-12",
+        "service": "Database",
+        "resource_id": "rds-mysql-primary",
+        "region": "ap-south-1",
+        "usage_type": "Instance hours",
+        "usage_quantity": 730.0,
+        "unit": "hours",
+        "cost_inr": 9184.0,
+        "desc": "MySQL RDS primary instance"
+    },
+    {
+        "month": "2026-12",
+        "service": "Storage",
+        "resource_id": "s3-objects",
+        "region": "ap-south-1",
+        "usage_type": "Storage used",
+        "usage_quantity": 1024.0,
+        "unit": "GB-month",
+        "cost_inr": 1886.0,
+        "desc": "Object storage for application assets"
+    },
+    {
+        "month": "2026-12",
+        "service": "Storage",
+        "resource_id": "s3-backup",
+        "region": "ap-south-1",
+        "usage_type": "Backup storage used",
+        "usage_quantity": 500.0,
+        "unit": "GB-month",
+        "cost_inr": 943.0,
+        "desc": "Database backup storage"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "data-transfer-out",
+        "region": "ap-south-1",
+        "usage_type": "Data transfer out",
+        "usage_quantity": 500.0,
+        "unit": "GB",
+        "cost_inr": 3690.0,
+        "desc": "Outbound data transfer to internet"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "cloudfront-cdn",
+        "region": "ap-south-1",
+        "usage_type": "Data transfer out (CDN)",
+        "usage_quantity": 300.0,
+        "unit": "GB",
+        "cost_inr": 2091.0,
+        "desc": "Content delivery network traffic"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "nat-gateway",
+        "region": "ap-south-1",
+        "usage_type": "NAT gateway hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 2706.0,
+        "desc": "Managed NAT gateway for private subnets"
+    },
+    {
+        "month": "2026-12",
+        "service": "Networking",
+        "resource_id": "alb-loadbalancer",
+        "region": "ap-south-1",
+        "usage_type": "Load balancer hours",
+        "usage_quantity": 720.0,
+        "unit": "hours",
+        "cost_inr": 1328.0,
+        "desc": "Application Load Balancer for traffic distribution"
+    },
+    {
+        "month": "2026-12",
+        "service": "Monitoring",
+        "resource_id": "cloudwatch-logs",
+        "region": "ap-south-1",
+        "usage_type": "Log storage",
+        "usage_quantity": 200.0,
+        "unit": "GB",
+        "cost_inr": 8200.0,
+        "desc": "CloudWatch logs for application monitoring"
+    },
+    {
+        "month": "2026-12",
+        "service": "Analytics",
+        "resource_id": "athena-queries",
+        "region": "ap-south-1",
+        "usage_type": "Data scanned",
+        "usage_quantity": 5.0,
+        "unit": "TB",
+        "cost_inr": 2050.0,
+        "desc": "Athena queries for analytics"
+    }
+]

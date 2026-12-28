@@ -1,0 +1,23 @@
+{
+    "name": "Healthcare Appointment Booking Platform",
+    "budget_inr_per_month": 90000,
+    "description": "A platform that connects patients with doctors and clinics, enabling registration, doctor search, appointment booking, notifications, and admin management.",
+    "tech_stack": {
+        "frontend": "React.js",
+        "backend": "Java Spring Boot",
+        "database": "MySQL",
+        "storage": "Cloud object storage",
+        "proxy": "Nginx",
+        "hosting": "AWS"
+    },
+    "non_functional_requirements": [
+        "Scalability to support increasing patient and doctor registrations",
+        "High availability and reliable uptime",
+        "Fast appointment searches and booking operations",
+        "Strong authentication and authorization",
+        "Protection of confidential user information",
+        "Regular database backups and disaster recovery",
+        "Cost efficiency and budget monitoring",
+        "Application monitoring and alerting"
+    ]
+}

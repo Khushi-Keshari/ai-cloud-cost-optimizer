@@ -1,0 +1,35 @@
+Project Name: Online Learning Platform
+
+Project Description:
+
+We want to develop an online learning platform where students can register, browse courses, watch video lectures, take quizzes, and track their learning progress. Instructors should be able to upload course materials, manage their courses, and monitor student performance.
+
+The platform is expected to support approximately 25,000 monthly active users, with increased traffic during examination periods and live online classes.
+
+Technology Stack:
+- Frontend: Angular
+- Backend: Python Django
+- Database: PostgreSQL
+- Storage: Cloud object storage for video recordings, course materials, and documents
+- Proxy: Nginx
+- Hosting: AWS
+
+Cloud Infrastructure Requirements:
+- Compute resources for backend APIs and application servers.
+- Managed PostgreSQL database for user accounts, course information, and learning progress.
+- Object storage for videos, documents, and other learning materials.
+- Content delivery network (CDN) for delivering videos and static content.
+- Networking resources for secure communication and application connectivity.
+- Monitoring and logging services for application health and performance.
+- Analytics services for tracking platform usage.
+
+Monthly Cloud Budget: ₹75,000
+
+Non-Functional Requirements:
+- Scalability to support increasing numbers of students.
+- High availability and reliable uptime.
+- Good performance during peak traffic and examination periods.
+- Secure authentication and protection of student information.
+- Cost efficiency and budget monitoring.
+- Regular backups and disaster recovery.
+- Application monitoring and alerting.

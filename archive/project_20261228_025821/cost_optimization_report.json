@@ -1,0 +1,182 @@
+{
+    "project_name": "Food Delivery Application",
+    "billing_month": "2026-12",
+    "total_monthly_cost_inr": 48800.0,
+    "monthly_budget_inr": 50000.0,
+    "budget_variance_inr": -1200.0,
+    "is_over_budget": false,
+    "service_costs": {
+        "Compute": 19000.0,
+        "Database": 13000.0,
+        "Storage": 4500.0,
+        "Networking": 7500.0,
+        "Monitoring": 2300.0,
+        "Analytics": 2500.0
+    },
+    "high_cost_services": [
+        "Compute",
+        "Database",
+        "Networking"
+    ],
+    "recommendations": [
+        {
+            "title": "Right‑size and consolidate compute instances",
+            "description": "Analyze CPU/memory usage of the three EC2 instances, move Nginx and Node.js onto a single appropriately sized instance (e.g., t3.medium) using Docker, and apply a 1‑year Compute Savings Plan or Spot instances for the background worker.",
+            "estimated_monthly_savings_inr": 5700.0,
+            "risk_level": "Medium",
+            "risks": [
+                "Under‑provisioned instance may cause latency spikes",
+                "Spot instance termination could interrupt background jobs"
+            ],
+            "implementation_steps": [
+                "Collect CloudWatch metrics for the three instances over the past 30 days",
+                "Select a single instance type that meets peak load (e.g., t3.medium)",
+                "Create Docker images for the Node.js app and Nginx and deploy on the new instance",
+                "Purchase a 1‑year Compute Savings Plan for the main instance",
+                "Migrate the background worker to Spot or a smaller t3.nano instance",
+                "Perform load testing and monitor performance before decommissioning old VMs"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Convert PostgreSQL RDS to Reserved Instance or Aurora Serverless",
+            "description": "Replace the on‑demand RDS primary instance with a 1‑year Reserved Instance, or migrate to Aurora Serverless for automatic scaling based on actual load.",
+            "estimated_monthly_savings_inr": 3250.0,
+            "risk_level": "Medium",
+            "risks": [
+                "Migration may require brief downtime",
+                "Aurora Serverless cold‑start latency for infrequent traffic"
+            ],
+            "implementation_steps": [
+                "Enable Performance Insights on the current RDS instance to capture utilization",
+                "If utilization is steady, purchase a 1‑year Reserved Instance matching the current instance class",
+                "If utilization is spiky, plan a migration to Aurora Serverless using AWS DMS",
+                "Create a read replica, promote it, and switch application endpoints",
+                "Validate data integrity and performance before deleting the old instance"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Replace NAT Gateway with a NAT Instance or VPC Endpoints",
+            "description": "NAT Gateway costs 4,000 INR/month. Deploy a low‑cost NAT instance (e.g., t3.nano) or use VPC endpoints for S3/DynamoDB to eliminate the need for a NAT gateway.",
+            "estimated_monthly_savings_inr": 3000.0,
+            "risk_level": "Low",
+            "risks": [
+                "NAT instance has lower bandwidth; may become a bottleneck under heavy traffic",
+                "Requires patching and monitoring unlike a managed NAT Gateway"
+            ],
+            "implementation_steps": [
+                "Identify subnets that route through the NAT Gateway",
+                "Launch a t3.nano instance in a public subnet, disable source/destination checks",
+                "Update route tables to point to the NAT instance",
+                "Configure security groups to allow required outbound traffic",
+                "Monitor throughput for a week; if insufficient, scale the instance size",
+                "Terminate the managed NAT Gateway after verification"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Optimize Load Balancer usage",
+            "description": "The Application Load Balancer costs 2,000 INR/month. Evaluate if a single ALB can serve all traffic or if CloudFront can replace it for static content, then reduce idle timeout and delete unused listeners.",
+            "estimated_monthly_savings_inr": 1200.0,
+            "risk_level": "Low",
+            "risks": [
+                "Incorrect listener configuration could block traffic",
+                "Removing the LB without proper DNS update may cause downtime"
+            ],
+            "implementation_steps": [
+                "Review current listener rules and target groups",
+                "Consolidate HTTP and HTTPS listeners into one ALB if possible",
+                "Enable CloudFront distribution for static assets and point DNS to CloudFront",
+                "Set ALB idle timeout to a lower value (e.g., 30 seconds) to reduce cost",
+                "Delete any unused ALBs or listeners",
+                "Test traffic flow after each change"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Apply S3 lifecycle policies and Intelligent‑Tiering",
+            "description": "Move older static assets and backup data to cheaper storage tiers using lifecycle rules and enable Intelligent‑Tiering to automatically shift infrequently accessed objects.",
+            "estimated_monthly_savings_inr": 600.0,
+            "risk_level": "Low",
+            "risks": [
+                "Retrieval from IA or Glacier incurs latency and retrieval fees",
+                "Incorrect rule may delete needed objects"
+            ],
+            "implementation_steps": [
+                "Create a lifecycle rule to transition objects older than 30 days to S3 Intelligent‑Tiering",
+                "Add a second rule to move objects older than 90 days to Glacier Deep Archive",
+                "Apply similar rules to the RDS backup bucket (backup-001)",
+                "Enable versioning to protect against accidental deletion",
+                "Monitor storage class distribution for the next month"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Reduce CloudWatch logs and custom metrics",
+            "description": "Current log storage (1,500 INR) and custom metrics (800 INR) can be trimmed by setting shorter retention periods and consolidating metrics.",
+            "estimated_monthly_savings_inr": 690.0,
+            "risk_level": "Low",
+            "risks": [
+                "Shorter log retention may limit forensic analysis",
+                "Removing custom metrics could hide early warning signs"
+            ],
+            "implementation_steps": [
+                "Set CloudWatch Log Group retention to 30 days",
+                "Create a subscription filter to export logs to S3 and then delete them from CloudWatch",
+                "Review all custom metrics; keep only those needed for SLA monitoring",
+                "Migrate infrequent custom metrics to standard CloudWatch metrics where possible",
+                "Validate that dashboards still display required data"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        },
+        {
+            "title": "Optimize Athena queries and QuickSight licensing",
+            "description": "Athena scanning (500 INR) and QuickSight (2,000 INR) can be reduced by partitioning data, using columnar formats, and switching to a Reader license where appropriate.",
+            "estimated_monthly_savings_inr": 1000.0,
+            "risk_level": "Medium",
+            "risks": [
+                "Incorrect partitioning may cause query failures",
+                "Reader license limits interactive analysis capabilities"
+            ],
+            "implementation_steps": [
+                "Convert raw Athena tables to Parquet format and partition by date",
+                "Update queries to use the new tables, reducing scanned data",
+                "Enable Athena workgroup settings to enforce a maximum data scan per query",
+                "Review QuickSight user roles; downgrade the admin user to Reader if interactive authoring is not needed daily",
+                "Schedule heavy queries to run during off‑peak hours",
+                "Monitor cost reports for Athena and QuickSight after changes"
+            ],
+            "applicable_clouds": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+            ]
+        }
+    ],
+    "summary": "By right‑sizing compute, moving the database to a Reserved Instance or Aurora Serverless, replacing the NAT Gateway with a low‑cost NAT instance, trimming load balancer and networking expenses, applying S3 lifecycle policies, cutting down CloudWatch log and metric usage, and optimizing Athena and QuickSight, the Food Delivery Application can save approximately 15,440 INR per month, bringing the total spend well under the 50,000 INR budget while maintaining scalability, performance, and reliability."
+}

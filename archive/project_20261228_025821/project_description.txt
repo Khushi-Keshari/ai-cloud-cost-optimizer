@@ -1,0 +1,16 @@
+
+I want to build a Food Delivery Application that connects customers with nearby restaurants and allows them to place food orders online.
+
+The application should support approximately 10,000 active users per month. Customers should be able to browse restaurants, view menus, place orders, track deliveries, and make online payments.
+
+For the technology stack, I plan to use React for the frontend and Node.js for the backend APIs. PostgreSQL will be used as the primary database to store customer information, restaurant details, orders, and payment records.
+
+I also need object storage to store restaurant images, food images, and other media files. Nginx will be used as a reverse proxy server. The application will be hosted on AWS.
+
+The cloud infrastructure should include compute resources for the backend, database hosting, object storage, networking, monitoring, and basic analytics.
+
+My monthly cloud infrastructure budget is ₹50,000.
+
+The application should be scalable to handle increasing users and orders. It should maintain good performance, provide reliable uptime, monitor application health, and keep infrastructure costs under control.
+
+Please consider cost efficiency, scalability, security, and uptime monitoring as important non-functional requirements.

@@ -226,7 +226,6 @@ The automated tests use mocks where appropriate, avoiding unnecessary real API c
 - Python and Visual Studio Code
 - Groq API
 - Git and GitHub
-- OpenAI ChatGPT for development guidance, debugging assistance, and documentation support
 
 ## Author
 

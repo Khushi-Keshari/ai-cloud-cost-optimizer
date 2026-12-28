@@ -227,6 +227,26 @@ The automated tests use mocks where appropriate, avoiding unnecessary real API c
 - Groq API
 - Git and GitHub
 
+## Sample Outputs
+
+This section demonstrates the application's actual execution and generated outputs.
+
+### 1. CLI Main Menu
+
+![CLI Main Menu](screenshots/cli_menu.png)
+
+### 2. Generated Project Profile
+
+![Generated Project Profile](screenshots/project_profile.png)
+
+### 3. Synthetic Billing Data
+
+![Synthetic Billing Data](screenshots/billing_data.png)
+
+### 4. Cost Optimization Report
+
+![Cost Optimization Report](screenshots/cost_report.png)
+
 ## Author
 
 **Khushi Keshari**
